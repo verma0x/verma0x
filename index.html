@@ -3,505 +3,1235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>verma0x | Portfolio & Blog</title>
+    <title>verma0x | Portfolio &amp; Freelance Web Developer</title>
+    <meta name="description" content="Harshil K Verma (verma0x) — Freelance Web Developer building fast, responsive business websites, interactive online stores, and modern landing pages.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* Define Color Themes using CSS Variables */
+        /* =========================================================
+           1. THEME VARIABLES (DEFAULT: CYBER-DARK)
+           ========================================================= */
         :root {
-            --bg-color: #0d1117;          /* Dark theme background */
-            --text-main: #c9d1d9;         /* Dark theme body text */
-            --text-heading: #f0f6fc;      /* Dark theme strong text */
-            --text-secondary: #8b949e;    /* Dark theme muted text */
-            --accent-color: #58a6ff;      /* Tech Blue */
-            --card-bg: #161b22;           /* Dark theme card container */
-            --card-border: #30363d;       /* Dark theme card borders */
-            --nav-bg: rgba(13, 17, 23, 0.8);
+            --bg-color: #07070c;
+            --bg-grid: rgba(255, 255, 255, 0.032);
+            --card-bg: rgba(16, 18, 28, 0.72);
+            --card-bg-hover: rgba(22, 25, 38, 0.88);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --card-border-hover: rgba(176, 38, 255, 0.48);
+            --nav-bg: rgba(7, 7, 12, 0.78);
+            --input-bg: rgba(9, 11, 18, 0.85);
+
+            --text-heading: #f8fafc;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --accent-purple: #b026ff;
+            --accent-neon: #b026ff;
+            --accent-cyan: #00d2ff;
+            --accent-glow: rgba(176, 38, 255, 0.34);
+            --spotlight-color: rgba(176, 38, 255, 0.11);
+
+            --client-badge-bg: rgba(0, 210, 255, 0.12);
+            --client-badge-border: rgba(0, 210, 255, 0.35);
+            --client-badge-text: #7dd3fc;
+
+            --whatsapp: #25d366;
+            --whatsapp-dark: #1ebe5d;
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
         }
 
         [data-theme="light"] {
-            --bg-color: #f8f9fa;          /* Light theme background */
-            --text-main: #212529;         /* Light theme body text */
-            --text-heading: #111111;      /* Light theme strong text */
-            --text-secondary: #6c757d;    /* Light theme muted text */
-            --accent-color: #0066cc;      /* Deeper blue for readability */
-            --card-bg: #ffffff;           /* Light theme card container */
-            --card-border: #e2e8f0;       /* Light theme card borders */
-            --nav-bg: rgba(248, 249, 250, 0.8);
+            --bg-color: #f8fafc;
+            --bg-grid: rgba(15, 23, 42, 0.045);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-bg-hover: rgba(255, 255, 255, 0.96);
+            --card-border: rgba(15, 23, 42, 0.09);
+            --card-border-hover: rgba(124, 58, 237, 0.45);
+            --nav-bg: rgba(248, 250, 252, 0.84);
+            --input-bg: #ffffff;
+
+            --text-heading: #0f172a;
+            --text-main: #334155;
+            --text-muted: #64748b;
+
+            --accent-purple: #7c3aed;
+            --accent-neon: #6d28d9;
+            --accent-cyan: #0284c7;
+            --accent-glow: rgba(124, 58, 237, 0.22);
+            --spotlight-color: rgba(124, 58, 237, 0.08);
+
+            --client-badge-bg: rgba(2, 132, 199, 0.1);
+            --client-badge-border: rgba(2, 132, 199, 0.28);
+            --client-badge-text: #0369a1;
+
+            --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.07);
         }
 
-        /* Reset & Base Styles using CSS Variables */
+        /* =========================================================
+           2. RESET & BASE STYLES
+           ========================================================= */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             overflow-x: hidden;
-            position: relative;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        /* Interactive Canvas Background */
-        #trail-canvas {
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        /* Subtle Architectural Grid Layer */
+        .bg-grid-layer {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+            background-size: 46px 46px;
+        }
+
+        /* Interactive Network Constellation Canvas */
+        #network-canvas {
+            position: fixed;
+            inset: 0;
             width: 100vw;
             height: 100vh;
             z-index: 1;
             pointer-events: none;
         }
 
-        /* Fixed Navigation Bar */
-        nav {
+        /* Subtle Cursor Spotlight Glow */
+        #cursor-spotlight {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 20%), var(--spotlight-color), transparent 65%);
+            transition: background 0.15s ease;
+        }
+
+        /* =========================================================
+           3. FIXED GLASS NAVBAR
+           ========================================================= */
+        header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
+            z-index: 40;
             background: var(--nav-bg);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--card-border);
-            z-index: 10;
-            transition: background-color 0.3s, border-color 0.3s;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
         }
 
-        .nav-container {
-            max-width: 1200px;
+        .nav-inner {
+            max-width: 1180px;
             margin: 0 auto;
+            padding: 16px 20px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            justify-content: space-between;
+            gap: 16px;
         }
 
         .logo {
-            font-family: monospace;
-            font-size: 1.2rem;
-            color: var(--accent-color);
-            font-weight: bold;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-heading);
             text-decoration: none;
+            letter-spacing: -0.5px;
         }
 
-        .right-nav {
+        .logo span {
+            color: var(--accent-purple);
+        }
+
+        .nav-right {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 24px;
         }
 
         .nav-links {
             display: flex;
-            gap: 30px;
+            align-items: center;
+            gap: 26px;
             list-style: none;
         }
 
         .nav-links a {
-            color: var(--text-secondary);
+            color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: color 0.25s ease;
         }
 
         .nav-links a:hover {
-            color: var(--accent-color);
+            color: var(--accent-purple);
         }
 
-        /* Interactive Theme Toggle Switch Button */
-        .theme-toggle-btn {
-            background: transparent;
-            border: 2px solid var(--accent-color);
-            color: var(--accent-color);
-            padding: 6px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-heading);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
             font-weight: 600;
-            transition: all 0.3s ease;
+            cursor: pointer;
+            transition: all 0.25s ease;
         }
 
-        .theme-toggle-btn:hover {
-            background: var(--accent-color);
-            color: #ffffff;
-            box-shadow: 0 0 10px var(--accent-color);
+        .theme-btn:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 14px var(--accent-glow);
         }
 
-        /* Content Wrapper */
-        .content-container {
+        .hamburger-btn {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-heading);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            padding: 12px 20px 18px;
+            border-top: 1px solid var(--card-border);
+            background: var(--nav-bg);
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--client-badge-bg);
+            color: var(--accent-purple);
+        }
+
+        /* =========================================================
+           4. LAYOUT & SHARED GLASS BENTO CARDS
+           ========================================================= */
+        main {
             position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 1200px;
+            z-index: 5;
+            max-width: 1180px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* Sections Shared Layout */
         section {
-            padding: 100px 0 60px 0;
-            min-height: 100vh;
+            padding: 96px 0 40px;
+        }
+
+        .section-header {
+            margin-bottom: 36px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 800;
             color: var(--text-heading);
-            margin-bottom: 40px;
-            border-bottom: 2px solid var(--card-border);
-            padding-bottom: 10px;
+            letter-spacing: -0.02em;
         }
 
-        /* Top Section: Introduction */
-        .hero-section {
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-top: 8px;
+            max-width: 620px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--card-border-hover);
+            background: var(--card-bg-hover);
+        }
+
+        /* Scroll-Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           5. HERO SECTION
+           ========================================================= */
+        .hero {
+            min-height: 92vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: flex-start;
-            padding-top: 140px;
+            padding-top: 120px;
+            padding-bottom: 48px;
         }
 
-        .hero-section h2 {
-            font-size: 1.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 15px;
+        .hero-intro {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
         }
 
-        .hero-section h1 {
-            font-size: 3.5rem;
-            color: var(--accent-color);
-            margin-bottom: 15px;
+        .hero h1 {
+            font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--text-heading);
+            margin-bottom: 16px;
         }
 
-        .hero-section p {
-            font-size: 1.1rem;
-            max-width: 600px;
-            line-height: 1.6;
-            margin-bottom: 35px;
+        .gradient-text {
+            background: linear-gradient(110deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        /* Glowing Button */
-        .btn {
+        .typewriter-row {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            color: var(--accent-cyan);
+            min-height: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .typewriter-cursor {
             display: inline-block;
-            padding: 12px 28px;
-            color: var(--accent-color);
-            border: 2px solid var(--accent-color);
-            text-decoration: none;
-            border-radius: 5px;
+            width: 2px;
+            height: 1.25em;
+            background: var(--accent-purple);
+            animation: blinkCursor 0.9s steps(1) infinite;
+        }
+
+        @keyframes blinkCursor {
+            50% { opacity: 0; }
+        }
+
+        .hero-bio {
+            max-width: 640px;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 44px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-size: 0.95rem;
             font-weight: 600;
-            letter-spacing: 0.5px;
-            background: transparent;
-            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .btn:hover {
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-purple));
             color: #ffffff;
-            background: var(--accent-color);
-            transform: translateY(-3px);
-            box-shadow: 0 0 15px var(--accent-color), 
-                        0 0 30px var(--accent-color);
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 0 22px var(--accent-glow);
         }
 
-        /* Grid Layout for Cards */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(176, 38, 255, 0.55);
         }
 
-        .card {
+        .btn-outline {
             background: var(--card-bg);
+            color: var(--text-heading);
             border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 25px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Compact Bento Stats Bar */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 720px;
+        }
+
+        .stat-box {
+            padding: 18px 20px;
+            border-radius: 14px;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* =========================================================
+           6. SERVICES BENTO GRID (3 COLUMNS)
+           ========================================================= */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--client-badge-bg);
+            border: 1px solid var(--client-badge-border);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* =========================================================
+           7. FEATURED PROJECTS BENTO GRID
+           ========================================================= */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+            gap: 22px;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-color);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        .project-label {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--client-badge-bg);
+            border: 1px solid var(--client-badge-border);
+            color: var(--client-badge-text);
+            margin-bottom: 14px;
         }
 
-        [data-theme="dark"] .card:hover {
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+        .project-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1.3;
+            margin-bottom: 10px;
         }
 
-        .card h3 {
-            color: var(--accent-color);
-            margin-bottom: 15px;
-            font-size: 1.4rem;
+        .project-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.68;
         }
 
-        .card p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            color: var(--text-secondary);
+        .project-actions {
+            padding-top: 6px;
         }
-/* Skill Board Section Styles */
-.skills-container {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 40px;
-    max-width: 800px;
-    margin: 0 auto;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    transition: background-color 0.3s, border-color 0.3s;
-}
 
-.skill-wrapper {
-    margin-bottom: 35px;
-}
+        .btn-view-site {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent-neon), #8b5cf6);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 0 18px var(--accent-glow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
-.skill-wrapper:last-child {
-    margin-bottom: 0;
-}
+        .btn-view-site:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(176, 38, 255, 0.58);
+        }
 
-.skill-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
+        /* =========================================================
+           8. CONTACT BENTO (2 COLUMNS)
+           ========================================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 22px;
+            align-items: stretch;
+        }
 
-.skill-name {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--text-heading);
-    font-family: monospace;
-}
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 22px 0 26px;
+        }
 
-.project-count {
-    font-size: 0.95rem;
-    color: var(--accent-color);
-    font-weight: bold;
-    background: rgba(88, 166, 255, 0.1);
-    padding: 4px 12px;
-    border-radius: 20px;
-    border: 1px solid rgba(88, 166, 255, 0.2);
-}
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+        }
 
-/* The Loading/Progress Bar Background */
-.progress-bar-bg {
-    background: var(--card-border);
-    width: 100%;
-    height: 12px;
-    border-radius: 6px;
-    overflow: hidden;
-    position: relative;
-}
+        .contact-item-label {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
 
-/* The Loading Fill Line */
-.progress-bar-fill {
-    background: linear-gradient(90deg, var(--accent-color), #00d2ff);
-    height: 100%;
-    border-radius: 6px;
-    width: 0; /* Dynamic width targeted by CSS animations below */
-    transition: width 1.5s cubic-bezier(0.1, 0.8, 0.3, 1);
-}
+        .contact-item-value {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            text-decoration: none;
+        }
 
-/* Keyframes to smoothly animate the project tracking bars on load */
-@keyframes fillPython {
-    to { width: 20%; } /* Assuming 5 max projects placeholder, 1 project = 20% */
-}
+        .form-group {
+            margin-bottom: 16px;
+        }
 
-@keyframes fillSQL {
-    to { width: 20%; }
-}
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 6px;
+        }
 
-.fill-python {
-    animation: fillPython 2s forwards;
-}
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text-heading);
+            font-family: inherit;
+            font-size: 0.93rem;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
 
-.fill-sql {
-    animation: fillSQL 2s forwards;
-}
+        .form-input:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        textarea.form-input {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        .form-error {
+            display: none;
+            font-size: 0.84rem;
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .btn-whatsapp-solid {
+            width: 100%;
+            background: var(--whatsapp);
+            color: #062814;
+            border: none;
+            font-weight: 700;
+        }
+
+        .btn-whatsapp-solid:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+        }
+
+        /* =========================================================
+           10. FOOTER & FLOATING WHATSAPP
+           ========================================================= */
+        footer {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 36px 20px 44px;
+            margin-top: 40px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 45;
+            width: 54px;
+            height: 54px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--whatsapp);
+            color: #062814;
+            text-decoration: none;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.38);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .floating-wa:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        /* =========================================================
+           11. RESPONSIVE BREAKPOINTS
+           ========================================================= */
+        @media (max-width: 920px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger-btn {
+                display: inline-flex;
+            }
+            .hero {
+                padding-top: 110px;
+                min-height: auto;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 76px 0 32px;
+            }
+            .glass-card {
+                padding: 22px 18px;
+            }
+        }
     </style>
 </head>
-<body data-theme="dark"> <canvas id="trail-canvas"></canvas>
+<body data-theme="dark">
 
-    <nav>
-        <div class="nav-container">
-            <a href="#home" class="logo">verma0x;</a>
-            <div class="right-nav">
+    <!-- Background Layers -->
+    <div class="bg-grid-layer" aria-hidden="true"></div>
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+    <div id="cursor-spotlight" aria-hidden="true"></div>
+
+    <!-- ==================== 1. FIXED GLASS NAVBAR ==================== -->
+    <header>
+        <div class="nav-inner">
+            <a href="#home" class="logo">verma0x<span>;</span></a>
+
+            <div class="nav-right">
                 <ul class="nav-links">
                     <li><a href="#home">About</a></li>
+                    <li><a href="#services">Services</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skill Board</a></li> 
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
-                <button class="theme-toggle-btn" id="theme-button">Light Mode</button>
-            </div>
-        </div>
-    </nav>
 
-    <div class="content-container">
-        
-        <section id="home" class="hero-section">
-            <h2>Hi, my name is</h2>
-            <h1>Harshil Kumar Verma</h1>
-            <h2>B.Tech Computer Science Student</h2>
-            <p>I build clean backend logic and interactive frontend experiences. Welcome to my personal space where I showcase my core coding projects and share insights through technical blogging.</p>
-            <a href="#projects" class="btn">View My Work</a>
-        </section>
-
-        <section id="projects">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="cards-grid">
-                <div class="card">
-                    <div>
-                        <h3>Bus Ticket Booking System</h3>
-                        <p>A comprehensive application engineered to streamline transit reservations. Features a robust relational database schema to handle seat allocations, schedules, and user bookings securely without transaction conflicts.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">SQL</span>
-                        <span class="tag">RDBMS</span>
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <h3>Student Library Management System</h3>
-                        <p>A placeholder for your next development project. Consider building a REST API tool or an automated script using Python to keep expanding your portfolio.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">SQL</span>
-                        <span class="tag">RDBMS</span>
-                    </div>
+                <div class="nav-controls">
+                    <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Light or Dark Theme">
+                        <span id="themeIcon">☀️</span>
+                        <span id="themeLabel">Light Mode</span>
+                    </button>
+                    <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
                 </div>
             </div>
+        </div>
+
+        <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+            <a href="#home" class="mobile-link">About</a>
+            <a href="#services" class="mobile-link">Services</a>
+            <a href="#projects" class="mobile-link">Projects</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="home" class="hero">
+            <p class="hero-intro">Hi, my name is</p>
+            <h1><span class="gradient-text">Harshil K Verma</span></h1>
+
+            <div class="typewriter-row" aria-live="polite">
+                <span>&gt;</span>
+                <span id="typewriterText"></span>
+                <span class="typewriter-cursor"></span>
+            </div>
+
+            <p class="hero-bio">
+                I design and build fast, responsive websites and interactive online storefronts for growing businesses and modern brands—focused on clean aesthetics, smooth user experiences, and reliable delivery.
+            </p>
+
+            <div class="hero-ctas">
+                <a href="#projects" class="btn btn-primary">
+                    View Live Projects
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    Start a Project
+                </a>
+            </div>
+
+            <!-- Compact 3-Card Bento Stats Strip -->
+            <div class="hero-stats">
+                <div class="glass-card stat-box">
+                    <div class="stat-value">2 Live</div>
+                    <div class="stat-label">Client Sites</div>
+                </div>
+                <div class="glass-card stat-box">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Mobile Responsive</div>
+                </div>
+                <div class="glass-card stat-box">
+                    <div class="stat-value">3–5 Days</div>
+                    <div class="stat-label">Fast Delivery</div>
+                </div>
+            </div>
         </section>
 
-        <section id="skills">
-    <h2 class="section-title">Skill Board</h2>
-    
-    <div class="skills-container">
-        <h3 style="color: var(--text-heading); margin-bottom: 25px; font-size: 1.6rem; border-left: 4px solid var(--accent-color); padding-left: 12px;">
-            Programming & Core Tech
-        </h3>
-
-        <div class="skill-wrapper">
-            <div class="skill-info">
-                <span class="skill-name">🐍 Python</span>
-                <span class="project-count">2 Project Deployed</span>
+        <!-- ==================== 3. SERVICES SECTION ==================== -->
+        <section id="services" class="reveal">
+            <div class="section-header">
+                <span class="section-eyebrow">// What I Build</span>
+                <h2 class="section-title">Services</h2>
+                <p class="section-subtitle">Tailored web experiences crafted from the ground up for consultancies, local brands, and growing online businesses.</p>
             </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill fill-python"></div>
-            </div>
-        </div>
 
-        <div class="skill-wrapper">
-            <div class="skill-info">
-                <span class="skill-name">🗄️ SQL & Databases</span>
-                <span class="project-count">2 Project Deployed</span>
-            </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill fill-sql"></div>
-            </div>
-        </div>
-    </div>
-</section>
+            <div class="services-grid">
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15"/>
+                        </svg>
+                    </div>
+                    <h3>Business Portfolio Websites</h3>
+                    <p>Clean, credible corporate websites built to establish brand authority and convert visitors into client inquiries.</p>
+                </div>
 
-    </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+                        </svg>
+                    </div>
+                    <h3>Custom Online Stores</h3>
+                    <p>Responsive, interactive shopping experiences with custom product configurators, smooth browsing, and frictionless ordering.</p>
+                </div>
 
+                <div class="glass-card service-card">
+                    <div class="service-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                        </svg>
+                    </div>
+                    <h3>Modern Landing Pages</h3>
+                    <p>Fast-loading, mobile-first pages tailored to showcase services, campaigns, and product launches.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. FEATURED PROJECTS SECTION ==================== -->
+        <section id="projects" class="reveal">
+            <div class="section-header">
+                <span class="section-eyebrow">// Selected Work</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Live websites designed and launched for real businesses and independent brands.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Client Project 1: DPC -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-label">Client Work • Corporate Portfolio</span>
+                        <h3>Digital Procurement Consultant (DPC)</h3>
+                        <p>Corporate portfolio website for a B2B consultancy that trains businesses to navigate, bid, and win Indian government tenders across GeM and e-Procurement portals, complete with a workshop gallery and direct lead capture.</p>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://verma0x.github.io/digitalprocurementconsultant/" target="_blank" rel="noopener noreferrer" class="btn-view-site">
+                            View Site ↗
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Client Project 2: Melting Moments -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-label">Client Work • Online Store</span>
+                        <h3>Melting Moments</h3>
+                        <p>Interactive storefront for a bespoke design candle studio featuring sculptural candle catalogues, real-time wax shade and finish customisation, and a streamlined direct ordering flow.</p>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://verma0x.github.io/melting-moments/" target="_blank" rel="noopener noreferrer" class="btn-view-site">
+                            View Site ↗
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CONTACT SECTION ==================== -->
+        <section id="contact" class="reveal">
+            <div class="section-header">
+                <span class="section-eyebrow">// Get In Touch</span>
+                <h2 class="section-title">Let's Build Your Website</h2>
+                <p class="section-subtitle">Have a business website, online store, or landing page in mind? Reach out directly on WhatsApp.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Left Card: Direct Contact Info -->
+                <div class="glass-card">
+                    <h3 style="color: var(--text-heading); font-size: 1.3rem; margin-bottom: 8px;">Direct Contact</h3>
+                    <p style="color: var(--text-muted); font-size: 0.92rem;">Quick response on WhatsApp for project discussions, timelines, and custom quotes.</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <span style="color: var(--whatsapp); font-size: 1.2rem;">💬</span>
+                            <div>
+                                <span class="contact-item-label">WhatsApp</span>
+                                <a href="#" id="contactPhoneText" class="contact-item-value" data-whatsapp-direct></a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span style="color: var(--accent-cyan); font-size: 1.2rem;">✉️</span>
+                            <div>
+                                <span class="contact-item-label">Email</span>
+                                <a href="#" id="contactEmailText" class="contact-item-value"></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn btn-whatsapp-solid" data-whatsapp-direct>
+                        Chat on WhatsApp &rarr;
+                    </a>
+                </div>
+
+                <!-- Right Card: Quick Project Inquiry Form -->
+                <div class="glass-card">
+                    <h3 style="color: var(--text-heading); font-size: 1.3rem; margin-bottom: 18px;">Start a Project</h3>
+                    <form id="inquiryForm" novalidate>
+                        <div class="form-group">
+                            <label for="clientName">Your Name *</label>
+                            <input type="text" id="clientName" class="form-input" placeholder="e.g., Rohan Deshmukh" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectType">Project Type *</label>
+                            <select id="projectType" class="form-input" required>
+                                <option value="Business Website">Business Website</option>
+                                <option value="Online Store">Online Store</option>
+                                <option value="Landing Page">Landing Page</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectReq">Project Details</label>
+                            <textarea id="projectReq" class="form-input" placeholder="Tell me about your business, goals, or timeline..."></textarea>
+                        </div>
+
+                        <div id="formError" class="form-error"></div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Inquiry on WhatsApp &rarr;
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer>
+        &copy; 2026(<span class="mono">verma0x</span>)
+    </footer>
+
+    <!-- Floating Circular WhatsApp Button -->
+    <a href="#" class="floating-wa" data-whatsapp-direct aria-label="Chat with Harshil on WhatsApp">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== SCRIPT ==================== -->
     <script>
-        const canvas = document.getElementById('trail-canvas');
-        const ctx = canvas.getContext('2d');
-        const themeBtn = document.getElementById('theme-button');
-        const bodyElement = document.body;
+        // =========================================================
+        // CENTRALIZED CONFIGURATION — Edit your contact details ONLY here!
+        // =========================================================
+        const PORTFOLIO_CONFIG = {
+            whatsappNumber: "911234567890",
+            displayPhone: "+91 1234 567890",
+            email: "contact@verma0x.in"
+        };
 
-        // Dynamic theme variable for the JS Canvas array structure
-        let currentTheme = 'dark';
+        // 1. Bind Config to Contact Displays & Direct WhatsApp Links
+        const defaultGreeting = encodeURIComponent(
+            "Hi Harshil (verma0x), I visited your portfolio and would like to discuss a website project."
+        );
+        const directWaUrl = `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${defaultGreeting}`;
 
-        // Listen for Theme Toggle clicks
-        themeBtn.addEventListener('click', () => {
-            if (bodyElement.getAttribute('data-theme') === 'dark') {
-                bodyElement.setAttribute('data-theme', 'light');
-                themeBtn.textContent = 'Dark Mode';
-                currentTheme = 'light';
-            } else {
-                bodyElement.setAttribute('data-theme', 'dark');
-                themeBtn.textContent = 'Light Mode';
-                currentTheme = 'dark';
-            }
+        document.getElementById("contactPhoneText").textContent = PORTFOLIO_CONFIG.displayPhone;
+        const emailEl = document.getElementById("contactEmailText");
+        emailEl.textContent = PORTFOLIO_CONFIG.email;
+        emailEl.href = `mailto:${PORTFOLIO_CONFIG.email}`;
+
+        document.querySelectorAll("[data-whatsapp-direct]").forEach((el) => {
+            el.href = directWaUrl;
+            el.target = "_blank";
+            el.rel = "noopener noreferrer";
         });
+
+        // 2. Inquiry Form -> Formatted WhatsApp Redirect
+        const inquiryForm = document.getElementById("inquiryForm");
+        const formError = document.getElementById("formError");
+
+        inquiryForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("clientName").value.trim();
+            const type = document.getElementById("projectType").value;
+            const req = document.getElementById("projectReq").value.trim();
+
+            if (!name) {
+                formError.textContent = "Please enter your name before sending the inquiry.";
+                formError.classList.add("show");
+                return;
+            }
+            formError.classList.remove("show");
+
+            const lines = [
+                "Hi Harshil (verma0x),",
+                "",
+                "*New Project Inquiry*",
+                `*Name:* ${name}`,
+                `*Project Type:* ${type}`
+            ];
+            if (req) lines.push(`*Requirement:* ${req}`);
+
+            const url = `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        // 3. Mobile Hamburger Menu
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        hamburgerBtn.addEventListener("click", () => {
+            const isOpen = mobileMenu.classList.toggle("open");
+            hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        document.querySelectorAll(".mobile-link").forEach((link) => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.remove("open");
+                hamburgerBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // 4. Theme Toggle (Default: Dark)
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const themeIcon = document.getElementById("themeIcon");
+        const themeLabel = document.getElementById("themeLabel");
+        let activeTheme = "dark";
+
+        themeToggleBtn.addEventListener("click", () => {
+            activeTheme = activeTheme === "dark" ? "light" : "dark";
+            document.body.setAttribute("data-theme", activeTheme);
+            themeIcon.textContent = activeTheme === "dark" ? "☀️" : "🌙";
+            themeLabel.textContent = activeTheme === "dark" ? "Light Mode" : "Dark Mode";
+        });
+
+        // 5. Typewriter Effect
+        const phrases = [
+            "Freelance Web Developer",
+            "Custom Business Websites",
+            "Interactive Online Stores",
+            "Modern Web Interfaces"
+        ];
+        const typewriterEl = document.getElementById("typewriterText");
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+
+        function tickTypewriter() {
+            const current = phrases[phraseIdx];
+            if (!isDeleting) {
+                charIdx++;
+                typewriterEl.textContent = current.slice(0, charIdx);
+                if (charIdx === current.length) {
+                    isDeleting = true;
+                    setTimeout(tickTypewriter, 1600);
+                    return;
+                }
+            } else {
+                charIdx--;
+                typewriterEl.textContent = current.slice(0, charIdx);
+                if (charIdx === 0) {
+                    isDeleting = false;
+                    phraseIdx = (phraseIdx + 1) % phrases.length;
+                }
+            }
+            setTimeout(tickTypewriter, isDeleting ? 42 : 72);
+        }
+
+        // 6. Scroll Reveal (IntersectionObserver)
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.14 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+        // 7. Cursor Spotlight + Interactive Network Constellation Canvas
+        const spotlight = document.getElementById("cursor-spotlight");
+        const canvas = document.getElementById("network-canvas");
+        const ctx = canvas.getContext("2d");
+        const mouse = { x: null, y: null, radius: 150 };
+        let nodes = [];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            initNodes();
         }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
 
-        const particles = [];
-        const mouse = { x: undefined, y: undefined };
+        function initNodes() {
+            const count = Math.min(68, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
+            nodes = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                r: Math.random() * 1.8 + 1.1
+            }));
+        }
 
-        window.addEventListener('mousemove', (event) => {
-            mouse.x = event.clientX;
-            mouse.y = event.clientY;
-            for (let i = 0; i < 2; i++) {
-                particles.push(new Particle(mouse.x, mouse.y));
-            }
+        window.addEventListener("mousemove", (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            spotlight.style.setProperty("--mouse-x", `${e.clientX}px`);
+            spotlight.style.setProperty("--mouse-y", `${e.clientY}px`);
         });
 
-        class Particle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.size = Math.random() * 3 + 1; 
-                this.speedX = (Math.random() - 0.5) * 2;
-                this.speedY = (Math.random() - 0.5) * 2;
-                
-                // Dynamically load particle palette depending on the active layout theme state
-                const darkColors = ['#58a6ff', '#1f6feb', '#00d2ff', 'rgba(88,166,255,0.1)'];
-                const lightColors = ['#0066cc', '#004499', '#3399ff', 'rgba(0,102,204,0.1)'];
-                
-                this.colorsList = currentTheme === 'dark' ? darkColors : lightColors;
-                this.color = this.colorsList[Math.floor(Math.random() * this.colorsList.length)];
-                
-                this.alpha = 1;
-                this.decay = Math.random() * 0.015 + 0.01;
-            }
+        window.addEventListener("mouseleave", () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
 
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                this.alpha -= this.decay;
-            }
+        window.addEventListener("resize", resizeCanvas);
 
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.shadowBlur = currentTheme === 'dark' ? 8 : 2; // Strong glow in dark mode, clean dot in light mode
-                ctx.shadowColor = this.color;
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        function animate() {
+        function animateNetwork() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                if (particles[i].alpha <= 0) {
-                    particles.splice(i, 1);
-                    i--;
+
+            const isDark = activeTheme === "dark";
+            const nodeColor = isDark ? "rgba(168, 85, 247, 0.55)" : "rgba(124, 58, 237, 0.42)";
+            const lineBase = isDark ? "168, 85, 247" : "124, 58, 237";
+            const mouseLineBase = isDark ? "56, 189, 248" : "2, 132, 199";
+            const maxDist = 135;
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+
+                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+                // Draw node
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = nodeColor;
+                ctx.fill();
+
+                // Connect nearby nodes
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const m = nodes[j];
+                    const dx = n.x - m.x;
+                    const dy = n.y - m.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * (isDark ? 0.22 : 0.16);
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(${lineBase}, ${alpha})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect to cursor
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = n.x - mouse.x;
+                    const dy = n.y - mouse.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < mouse.radius) {
+                        const alpha = (1 - dist / mouse.radius) * (isDark ? 0.38 : 0.28);
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(${mouseLineBase}, ${alpha})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
                 }
             }
-            requestAnimationFrame(animate);
+
+            requestAnimationFrame(animateNetwork);
         }
-        animate();
+
+        window.onload = function () {
+            resizeCanvas();
+            animateNetwork();
+            tickTypewriter();
+        };
     </script>
 </body>
 </html>
