@@ -1,1237 +1,1683 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>verma0x | Portfolio &amp; Freelance Web Developer</title>
-    <meta name="description" content="Harshil K Verma (verma0x) — Freelance Web Developer building fast, responsive business websites, interactive online stores, and modern landing pages.">
-
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        /* =========================================================
-           1. THEME VARIABLES (DEFAULT: CYBER-DARK)
-           ========================================================= */
-        :root {
-            --bg-color: #07070c;
-            --bg-grid: rgba(255, 255, 255, 0.032);
-            --card-bg: rgba(16, 18, 28, 0.72);
-            --card-bg-hover: rgba(22, 25, 38, 0.88);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --card-border-hover: rgba(176, 38, 255, 0.48);
-            --nav-bg: rgba(7, 7, 12, 0.78);
-            --input-bg: rgba(9, 11, 18, 0.85);
-
-            --text-heading: #f8fafc;
-            --text-main: #cbd5e1;
-            --text-muted: #94a3b8;
-
-            --accent-purple: #b026ff;
-            --accent-neon: #b026ff;
-            --accent-cyan: #00d2ff;
-            --accent-glow: rgba(176, 38, 255, 0.34);
-            --spotlight-color: rgba(176, 38, 255, 0.11);
-
-            --client-badge-bg: rgba(0, 210, 255, 0.12);
-            --client-badge-border: rgba(0, 210, 255, 0.35);
-            --client-badge-text: #7dd3fc;
-
-            --whatsapp: #25d366;
-            --whatsapp-dark: #1ebe5d;
-            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
-        }
-
-        [data-theme="light"] {
-            --bg-color: #f8fafc;
-            --bg-grid: rgba(15, 23, 42, 0.045);
-            --card-bg: rgba(255, 255, 255, 0.82);
-            --card-bg-hover: rgba(255, 255, 255, 0.96);
-            --card-border: rgba(15, 23, 42, 0.09);
-            --card-border-hover: rgba(124, 58, 237, 0.45);
-            --nav-bg: rgba(248, 250, 252, 0.84);
-            --input-bg: #ffffff;
-
-            --text-heading: #0f172a;
-            --text-main: #334155;
-            --text-muted: #64748b;
-
-            --accent-purple: #7c3aed;
-            --accent-neon: #6d28d9;
-            --accent-cyan: #0284c7;
-            --accent-glow: rgba(124, 58, 237, 0.22);
-            --spotlight-color: rgba(124, 58, 237, 0.08);
-
-            --client-badge-bg: rgba(2, 132, 199, 0.1);
-            --client-badge-border: rgba(2, 132, 199, 0.28);
-            --client-badge-text: #0369a1;
-
-            --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.07);
-        }
-
-        /* =========================================================
-           2. RESET & BASE STYLES
-           ========================================================= */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-            transition: background-color 0.35s ease, color 0.35s ease;
-        }
-
-        .mono {
-            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-        }
-
-        /* Subtle Architectural Grid Layer */
-        .bg-grid-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-            background-size: 46px 46px;
-        }
-
-        /* Interactive Network Constellation Canvas */
-        #network-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* Subtle Cursor Spotlight Glow */
-        #cursor-spotlight {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
-            pointer-events: none;
-            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 20%), var(--spotlight-color), transparent 65%);
-            transition: background 0.15s ease;
-        }
-
-        /* =========================================================
-           3. FIXED GLASS NAVBAR
-           ========================================================= */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 40;
-            background: var(--nav-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--card-border);
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
-
-        .nav-inner {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .logo {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            color: var(--accent-purple);
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 500;
-            transition: color 0.25s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-purple);
-        }
-
-        .nav-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .theme-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-heading);
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .theme-btn:hover {
-            border-color: var(--accent-purple);
-            box-shadow: 0 0 14px var(--accent-glow);
-        }
-
-        .hamburger-btn {
-            display: none;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-heading);
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .mobile-menu {
-            display: none;
-            flex-direction: column;
-            gap: 6px;
-            padding: 12px 20px 18px;
-            border-top: 1px solid var(--card-border);
-            background: var(--nav-bg);
-        }
-
-        .mobile-menu.open {
-            display: flex;
-        }
-
-        .mobile-menu a {
-            color: var(--text-main);
-            text-decoration: none;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .mobile-menu a:hover {
-            background: var(--client-badge-bg);
-            color: var(--accent-purple);
-        }
-
-        /* =========================================================
-           4. LAYOUT & SHARED GLASS BENTO CARDS
-           ========================================================= */
-        main {
-            position: relative;
-            z-index: 5;
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        section {
-            padding: 96px 0 40px;
-        }
-
-        .section-header {
-            margin-bottom: 36px;
-        }
-
-        .section-eyebrow {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-            color: var(--accent-cyan);
-            margin-bottom: 8px;
-        }
-
-        .section-title {
-            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-            font-weight: 800;
-            color: var(--text-heading);
-            letter-spacing: -0.02em;
-        }
-
-        .section-subtitle {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            margin-top: 8px;
-            max-width: 620px;
-        }
-
-        .glass-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 26px;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--card-border-hover);
-            background: var(--card-bg-hover);
-        }
-
-        /* Scroll-Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* =========================================================
-           5. HERO SECTION
-           ========================================================= */
-        .hero {
-            min-height: 92vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 120px;
-            padding-bottom: 48px;
-        }
-
-        .hero-intro {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.95rem;
-            color: var(--accent-cyan);
-            margin-bottom: 10px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.35rem, 5.4vw, 4.1rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            color: var(--text-heading);
-            margin-bottom: 16px;
-        }
-
-        .gradient-text {
-            background: linear-gradient(110deg, var(--accent-purple), var(--accent-cyan));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .typewriter-row {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: clamp(1rem, 2.2vw, 1.35rem);
-            color: var(--accent-cyan);
-            min-height: 2rem;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .typewriter-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.25em;
-            background: var(--accent-purple);
-            animation: blinkCursor 0.9s steps(1) infinite;
-        }
-
-        @keyframes blinkCursor {
-            50% { opacity: 0; }
-        }
-
-        .hero-bio {
-            max-width: 640px;
-            font-size: 1.05rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        .hero-ctas {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 44px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 26px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-neon), var(--accent-purple));
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 0 22px var(--accent-glow);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 32px rgba(176, 38, 255, 0.55);
-        }
-
-        .btn-outline {
-            background: var(--card-bg);
-            color: var(--text-heading);
-            border: 1px solid var(--card-border);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-            transform: translateY(-2px);
-        }
-
-        /* Compact Bento Stats Bar */
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            max-width: 720px;
-        }
-
-        .stat-box {
-            padding: 18px 20px;
-            border-radius: 14px;
-        }
-
-        .stat-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-heading);
-        }
-
-        .stat-label {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        /* =========================================================
-           6. SERVICES BENTO GRID (3 COLUMNS)
-           ========================================================= */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .service-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--client-badge-bg);
-            border: 1px solid var(--client-badge-border);
-            color: var(--accent-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 18px;
-        }
-
-        .service-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 10px;
-        }
-
-        .service-card p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        /* =========================================================
-           7. FEATURED PROJECTS BENTO GRID
-           ========================================================= */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 22px;
-        }
-
-        .project-label {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--client-badge-bg);
-            border: 1px solid var(--client-badge-border);
-            color: var(--client-badge-text);
-            margin-bottom: 14px;
-        }
-
-        .project-card h3 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            line-height: 1.3;
-            margin-bottom: 10px;
-        }
-
-        .project-card p {
-            font-size: 0.94rem;
-            color: var(--text-muted);
-            line-height: 1.68;
-        }
-
-        .project-actions {
-            padding-top: 6px;
-        }
-
-        .btn-view-site {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 22px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            color: #ffffff;
-            background: linear-gradient(135deg, var(--accent-neon), #8b5cf6);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 0 18px var(--accent-glow);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .btn-view-site:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 28px rgba(176, 38, 255, 0.58);
-        }
-
-        /* =========================================================
-           8. CONTACT BENTO (2 COLUMNS)
-           ========================================================= */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 22px;
-            align-items: stretch;
-        }
-
-        .contact-info-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin: 22px 0 26px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 13px 16px;
-            border-radius: 12px;
-            background: var(--input-bg);
-            border: 1px solid var(--card-border);
-        }
-
-        .contact-item-label {
-            display: block;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .contact-item-value {
-            display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--text-heading);
-            text-decoration: none;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-heading);
-            margin-bottom: 6px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--card-border);
-            background: var(--input-bg);
-            color: var(--text-heading);
-            font-family: inherit;
-            font-size: 0.93rem;
-            outline: none;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .form-input:focus {
-            border-color: var(--accent-purple);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
-
-        textarea.form-input {
-            min-height: 96px;
-            resize: vertical;
-        }
-
-        .form-error {
-            display: none;
-            font-size: 0.84rem;
-            color: #f87171;
-            background: rgba(248, 113, 113, 0.1);
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-        }
-
-        .form-error.show {
-            display: block;
-        }
-
-        .btn-whatsapp-solid {
-            width: 100%;
-            background: var(--whatsapp);
-            color: #062814;
-            border: none;
-            font-weight: 700;
-        }
-
-        .btn-whatsapp-solid:hover {
-            background: var(--whatsapp-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
-        }
-
-        /* =========================================================
-           10. FOOTER & FLOATING WHATSAPP
-           ========================================================= */
-        footer {
-            position: relative;
-            z-index: 5;
-            text-align: center;
-            padding: 36px 20px 44px;
-            margin-top: 40px;
-            border-top: 1px solid var(--card-border);
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        .floating-wa {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            z-index: 45;
-            width: 54px;
-            height: 54px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--whatsapp);
-            color: #062814;
-            text-decoration: none;
-            border-radius: 50%;
-            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.38);
-            transition: transform 0.25s ease, background-color 0.25s ease;
-        }
-
-        .floating-wa:hover {
-            background: var(--whatsapp-dark);
-            transform: translateY(-3px) scale(1.04);
-        }
-
-        /* =========================================================
-           11. RESPONSIVE BREAKPOINTS
-           ========================================================= */
-        @media (max-width: 920px) {
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .projects-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            .hamburger-btn {
-                display: inline-flex;
-            }
-            .hero {
-                padding-top: 110px;
-                min-height: auto;
-            }
-            .hero-stats {
-                grid-template-columns: 1fr;
-            }
-            section {
-                padding: 76px 0 32px;
-            }
-            .glass-card {
-                padding: 22px 18px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshil | verma0x — Web &amp; Application Development</title>
+  <meta name="description" content="Harshil (verma0x) — Building fast, secure web applications, digital storefronts, and custom portfolios with modern architecture." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — DEFAULT DARK THEME & LIGHT THEME
+       ========================================================================= */
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #18181c;
+      --surface-subtle: #18181b;
+      --nav-bg: rgba(9, 9, 11, 0.8);
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --border-hover: rgba(139, 92, 246, 0.55);
+
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-soft: rgba(139, 92, 246, 0.12);
+      --accent-ring: rgba(139, 92, 246, 0.28);
+
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --spotlight: rgba(139, 92, 246, 0.085);
+      --top-glow: rgba(139, 92, 246, 0.09);
+
+      --emerald: #10b981;
+      --whatsapp: #25d366;
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f4f4f5;
+      --surface-subtle: #f4f4f5;
+      --nav-bg: rgba(250, 250, 250, 0.85);
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --border-hover: rgba(109, 40, 217, 0.45);
+
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: rgba(124, 58, 237, 0.08);
+      --accent-ring: rgba(124, 58, 237, 0.22);
+
+      --grid-line: rgba(9, 9, 11, 0.04);
+      --spotlight: rgba(124, 58, 237, 0.06);
+      --top-glow: rgba(124, 58, 237, 0.05);
+
+      --shadow-md: 0 12px 28px rgba(9, 9, 11, 0.07);
+    }
+
+    /* =========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       3. SUBTLE ARCHITECTURAL BACKGROUND & CURSOR SPOTLIGHT
+       ========================================================================= */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 100%);
+    }
+
+    .bg-ambient-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 500px;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(60% 70% at 50% 0%, var(--top-glow) 0%, transparent 100%);
+    }
+
+    #cursorSpotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 15%),
+        var(--spotlight),
+        transparent 70%
+      );
+    }
+
+    /* =========================================================================
+       4. LAYOUT & SECTIONS (ALWAYS VISIBLE BY DEFAULT)
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+      max-width: 600px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin-top: 10px;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       5. STICKY FROSTED-GLASS NAVBAR
+       ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Circular SVG Icon Button (Theme Toggle & Mobile Menu) */
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: var(--surface-hover);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* Mobile Dropdown */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px 24px 20px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav-list a:hover {
+      background: var(--surface);
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       6. HERO SECTION
+       ========================================================================= */
+    .hero {
+      padding: 96px 0 84px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 500;
+      color: var(--accent);
+      min-height: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .cursor-bar {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--accent);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      max-width: 580px;
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 60px;
+    }
+
+    /* 3-Column Architectural Metrics Bar */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       7. FEATURED PROJECTS (2-COLUMN WITH BROWSER MOCKUPS)
+       ========================================================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-preview {
+      position: relative;
+      height: 215px;
+      padding: 20px 22px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-dpc {
+      background: linear-gradient(145deg, #0b1324 0%, #162238 100%);
+    }
+
+    .preview-mm {
+      background: linear-gradient(145deg, #faf6f1 0%, #ede2d6 100%);
+    }
+
+    .mockup-window {
+      width: 100%;
+      height: 170px;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .mockup-dpc {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      color: #f8fafc;
+    }
+
+    .mockup-mm {
+      background: #faf6f1;
+      border: 1px solid rgba(31, 28, 26, 0.12);
+      border-bottom: none;
+      color: #1f1c1a;
+    }
+
+    .mockup-bar {
+      height: 26px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .mockup-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.35;
+    }
+
+    .mockup-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      opacity: 0.6;
+    }
+
+    .mockup-body {
+      flex: 1;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .project-footer {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .view-site-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .view-site-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================================
+       8. SERVICES SECTION (2x2 GRID)
+       ========================================================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .service-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       9. PROCESS SECTION (3-COLUMN STEP STRIP)
+       ========================================================================= */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .workflow-step {
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =========================================================================
+       10. CONTACT SECTION (2-COLUMN LAYOUT)
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .contact-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .contact-meta-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-meta-value {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .contact-meta-value:hover {
+      color: var(--accent);
+    }
+
+    .copy-btn {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .form-row {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    textarea.form-control {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .form-error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.825rem;
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    /* =========================================================================
+       11. FOOTER, FLOATING WHATSAPP & TOAST
+       ========================================================================= */
+    .footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 45;
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--whatsapp);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-2px);
+      background: var(--whatsapp);
+      border-color: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .floating-wa svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 50;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--text-primary);
+      color: var(--bg);
+      font-size: 0.825rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .projects-grid,
+      .workflow-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 72px 0 64px;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .services-grid,
+      .metrics-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .metric-cell:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
 </head>
-<body data-theme="dark">
+<body>
+  <!-- Subtle Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-ambient-top" aria-hidden="true"></div>
+  <div id="cursorSpotlight" aria-hidden="true"></div>
 
-    <!-- Background Layers -->
-    <div class="bg-grid-layer" aria-hidden="true"></div>
-    <canvas id="network-canvas" aria-hidden="true"></canvas>
-    <div id="cursor-spotlight" aria-hidden="true"></div>
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">verma0x<span>;</span></a>
 
-    <!-- ==================== 1. FIXED GLASS NAVBAR ==================== -->
-    <header>
-        <div class="nav-inner">
-            <a href="#home" class="logo">verma0x<span>;</span></a>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
 
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="#home">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+        <div class="nav-controls">
+          <!-- Single Circular SVG Theme Toggle (No Text Label) -->
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <!-- Sun SVG (shown in Dark Mode) -->
+            <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+            </svg>
+            <!-- Moon SVG (shown in Light Mode) -->
+            <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
 
-                <div class="nav-controls">
-                    <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Light or Dark Theme">
-                        <span id="themeIcon">☀️</span>
-                        <span id="themeLabel">Light Mode</span>
-                    </button>
-                    <button type="button" id="hamburgerBtn" class="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+          <!-- Mobile Hamburger -->
+          <button
+            type="button"
+            id="mobileMenuToggle"
+            class="icon-btn mobile-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg id="iconMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="iconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li><a href="#projects" class="mobile-link">Work</a></li>
+        <li><a href="#services" class="mobile-link">Services</a></li>
+        <li><a href="#process" class="mobile-link">Process</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for select projects</span>
         </div>
 
-        <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
-            <a href="#home" class="mobile-link">About</a>
-            <a href="#services" class="mobile-link">Services</a>
-            <a href="#projects" class="mobile-link">Projects</a>
-            <a href="#contact" class="mobile-link">Contact</a>
-        </nav>
-    </header>
+        <h1 class="hero-title">Harshil</h1>
 
-    <main>
-        <!-- ==================== 2. HERO SECTION ==================== -->
-        <section id="home" class="hero">
-            <p class="hero-intro">Hi, my name is</p>
-            <h1><span class="gradient-text">Harshil K Verma</span></h1>
+        <div class="hero-role" aria-live="polite">
+          <span id="typewriter">Web and Application Development</span><span class="cursor-bar" aria-hidden="true"></span>
+        </div>
 
-            <div class="typewriter-row" aria-live="polite">
-                <span>&gt;</span>
-                <span id="typewriterText"></span>
-                <span class="typewriter-cursor"></span>
+        <p class="hero-bio">
+          I design and engineer fast, secure web applications, digital storefronts, and custom portfolios with clean, modern architecture built for real business outcomes.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Start a Project</a>
+        </div>
+
+        <!-- 3-Column Architectural Metrics Bar -->
+        <div class="metrics-bar">
+          <div class="metric-cell">
+            <div class="metric-value">Zero-Cost</div>
+            <div class="metric-label">Static Cloud Hosting</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Custom Built &amp; Responsive</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">Direct</div>
+            <div class="metric-label">End-to-End Execution</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FEATURED PROJECTS ==================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">01 / Selected Work</span>
+          <h2 class="section-title">Selected Work</h2>
+          <p class="section-desc">
+            Production websites designed, engineered, and deployed for active clients.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Card 1: Digital Procurement Consultant (DPC) -->
+          <article class="project-card">
+            <div class="project-preview preview-dpc" aria-hidden="true">
+              <div class="mockup-window mockup-dpc">
+                <div class="mockup-bar">
+                  <div class="mockup-dots"><span></span><span></span><span></span></div>
+                  <span class="mockup-url">digitalprocurementconsultant</span>
+                </div>
+                <div class="mockup-body">
+                  <!-- Hero block -->
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                    <div style="flex: 1;">
+                      <div style="width: 44px; height: 5px; border-radius: 3px; background: #d97706; margin-bottom: 8px;"></div>
+                      <div style="font-size: 0.85rem; font-weight: 700; color: #f8fafc; margin-bottom: 5px;">DPC India</div>
+                      <div style="width: 82%; height: 4px; border-radius: 2px; background: rgba(248,250,252,0.22); margin-bottom: 4px;"></div>
+                      <div style="width: 58%; height: 4px; border-radius: 2px; background: rgba(248,250,252,0.14);"></div>
+                    </div>
+                    <div style="padding: 8px 10px; border-radius: 6px; background: rgba(217,119,6,0.14); border: 1px solid rgba(217,119,6,0.35); text-align: center;">
+                      <div class="mono" style="font-size: 0.72rem; color: #f59e0b; font-weight: 600;">50+</div>
+                      <div style="font-size: 0.56rem; color: #cbd5e1;">Workshops</div>
+                    </div>
+                  </div>
+                  <!-- Workshop gallery tiles -->
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                    <div style="height: 36px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);"></div>
+                    <div style="height: 36px; border-radius: 6px; background: rgba(217,119,6,0.12); border: 1px solid rgba(217,119,6,0.22);"></div>
+                    <div style="height: 36px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);"></div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <p class="hero-bio">
-                I design and build fast, responsive websites and interactive online storefronts for growing businesses and modern brands—focused on clean aesthetics, smooth user experiences, and reliable delivery.
+            <div class="project-body">
+              <div>
+                <span class="project-badge">Corporate B2B Website</span>
+                <h3 class="project-title">Digital Procurement Consultant (DPC)</h3>
+                <p class="project-desc">
+                  Corporate web presence for a government tender and GeM bidding training consultancy, featuring a workshop gallery with lightbox and streamlined client inquiry flow.
+                </p>
+              </div>
+              <div class="project-footer">
+                <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">Live Production</span>
+                <a
+                  href="https://verma0x.github.io/digitalprocurementconsultant/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="view-site-btn"
+                >
+                  View Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Melting Moments -->
+          <article class="project-card">
+            <div class="project-preview preview-mm" aria-hidden="true">
+              <div class="mockup-window mockup-mm">
+                <div class="mockup-bar">
+                  <div class="mockup-dots"><span></span><span></span><span></span></div>
+                  <span class="mockup-url">melting-moments</span>
+                </div>
+                <div class="mockup-body">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                      <div style="font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8c5a3c; font-weight: 600;">Design Studio</div>
+                      <div style="font-size: 0.88rem; font-weight: 700; color: #1f1c1a;">Melting Moments</div>
+                    </div>
+                    <div style="display: flex; gap: 5px;">
+                      <span style="width: 10px; height: 10px; border-radius: 50%; background: #f2e9dc; border: 1px solid #c9bda9;"></span>
+                      <span style="width: 10px; height: 10px; border-radius: 50%; background: #8c5a3c;"></span>
+                      <span style="width: 10px; height: 10px; border-radius: 50%; background: #3a3633;"></span>
+                    </div>
+                  </div>
+                  <!-- Design-candle studio showcase grid -->
+                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                    <div style="height: 54px; border-radius: 6px; background: #f0e6da; border: 1px solid rgba(140,90,60,0.2); display: flex; align-items: center; justify-content: center;">
+                      <div style="width: 20px; height: 28px; border-radius: 10px 10px 3px 3px; background: #8c5a3c;"></div>
+                    </div>
+                    <div style="height: 54px; border-radius: 6px; background: #f0e6da; border: 1px solid rgba(140,90,60,0.2); display: flex; align-items: center; justify-content: center;">
+                      <div style="width: 24px; height: 24px; border-radius: 6px; background: #c46d53;"></div>
+                    </div>
+                    <div style="height: 54px; border-radius: 6px; background: #f0e6da; border: 1px solid rgba(140,90,60,0.2); display: flex; align-items: center; justify-content: center;">
+                      <div style="width: 18px; height: 30px; border-radius: 9px; background: #3a3633;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <span class="project-badge">Design Studio &amp; Storefront</span>
+                <h3 class="project-title">Melting Moments</h3>
+                <p class="project-desc">
+                  Custom sculptural design-candle studio storefront featuring interactive colour and finish previews, a slide-out cart drawer, and direct order checkout.
+                </p>
+              </div>
+              <div class="project-footer">
+                <span class="mono" style="font-size: 0.75rem; color: var(--text-muted);">Live Production</span>
+                <a
+                  href="https://verma0x.github.io/melting-moments/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="view-site-btn"
+                >
+                  View Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES SECTION ==================== -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02 / Services</span>
+          <h2 class="section-title">Services</h2>
+          <p class="section-desc">
+            Focused capabilities tailored for growing businesses, modern brands, and professionals.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <div class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <polyline points="8 14 6 16 8 18"></polyline>
+                <polyline points="16 14 18 16 16 18"></polyline>
+                <line x1="13" y1="13" x2="11" y2="19"></line>
+              </svg>
+            </div>
+            <h3 class="card-title">Web &amp; App Development</h3>
+            <p class="card-text">
+              Fast, scalable websites and custom web applications engineered with clean architecture and responsive interfaces.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3 class="card-title">Cybersecurity Solutions</h3>
+            <p class="card-text">
+              Security-first development practices, hardening web deployments, and building reliable digital systems.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">Business &amp; Personal Portfolios</h3>
+            <p class="card-text">
+              High-trust corporate websites and executive personal portfolios designed to convert visitors into clients.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">Brand &amp; E-Commerce Storefronts</h3>
+            <p class="card-text">
+              Custom-designed product showcases and interactive storefronts built for smooth mobile shopping experiences.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROCESS SECTION ==================== -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">03 / Process</span>
+          <h2 class="section-title">How we work together</h2>
+          <p class="section-desc">
+            A clear, structured workflow from initial brief to live deployment.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Discovery &amp; Scope</h3>
+            <p class="step-desc">
+              Aligning on business goals, design direction, and clear deliverables before writing code.
+            </p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Design &amp; Build</h3>
+            <p class="step-desc">
+              Crafting responsive, clean-coded interfaces with real-time previews and fast iteration.
+            </p>
+          </div>
+          <div class="workflow-step">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Secure Deployment</h3>
+            <p class="step-desc">
+              Launching with custom domains, SSL encryption, and zero-overhead cloud hosting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONTACT SECTION ==================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Column -->
+          <div>
+            <span class="eyebrow">04 / Contact</span>
+            <h2 class="section-title">Let's build something solid.</h2>
+            <p class="section-desc">
+              Have a website, storefront, or custom project in mind? Reach out directly or send your brief using the form.
             </p>
 
-            <div class="hero-ctas">
-                <a href="#projects" class="btn btn-primary">
-                    View Live Projects
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            <div class="contact-list">
+              <!-- WhatsApp Card -->
+              <div class="contact-card">
+                <div class="contact-card-left">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                     </svg>
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    Start a Project
-                </a>
-            </div>
-
-            <!-- Compact 3-Card Bento Stats Strip -->
-            <div class="hero-stats">
-                <div class="glass-card stat-box">
-                    <div class="stat-value">2 Live</div>
-                    <div class="stat-label">Client Sites</div>
+                  </div>
+                  <div>
+                    <span class="contact-meta-label">WhatsApp</span>
+                    <a href="#" id="contactPhoneLink" class="contact-meta-value" data-whatsapp-direct>+91 92969 04757</a>
+                  </div>
                 </div>
-                <div class="glass-card stat-box">
-                    <div class="stat-value">100%</div>
-                    <div class="stat-label">Mobile Responsive</div>
+                <button type="button" class="copy-btn" data-copy-target="phone">Copy</button>
+              </div>
+
+              <!-- Email Card -->
+              <div class="contact-card">
+                <div class="contact-card-left">
+                  <div class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-meta-label">Email</span>
+                    <a href="mailto:contact@verma0x.in" id="contactEmailLink" class="contact-meta-value">contact@verma0x.in</a>
+                  </div>
                 </div>
-                <div class="glass-card stat-box">
-                    <div class="stat-value">3–5 Days</div>
-                    <div class="stat-label">Fast Delivery</div>
-                </div>
+                <button type="button" class="copy-btn" data-copy-target="email">Copy</button>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- ==================== 3. SERVICES SECTION ==================== -->
-        <section id="services" class="reveal">
-            <div class="section-header">
-                <span class="section-eyebrow">// What I Build</span>
-                <h2 class="section-title">Services</h2>
-                <p class="section-subtitle">Tailored web experiences crafted from the ground up for consultancies, local brands, and growing online businesses.</p>
-            </div>
+          <!-- Right Column: Inquiry Form -->
+          <div class="form-card">
+            <form id="inquiryForm" novalidate>
+              <div class="form-row">
+                <label for="clientName" class="form-label">Name</label>
+                <input type="text" id="clientName" class="form-control" placeholder="Your full name" required />
+              </div>
 
-            <div class="services-grid">
-                <div class="glass-card service-card">
-                    <div class="service-icon">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15"/>
-                        </svg>
-                    </div>
-                    <h3>Business Portfolio Websites</h3>
-                    <p>Clean, credible corporate websites built to establish brand authority and convert visitors into client inquiries.</p>
-                </div>
+              <div class="form-row">
+                <label for="clientContact" class="form-label">Email or Phone</label>
+                <input type="text" id="clientContact" class="form-control" placeholder="you@company.com or +91 98XXX XXXXX" />
+              </div>
 
-                <div class="glass-card service-card">
-                    <div class="service-icon">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
-                        </svg>
-                    </div>
-                    <h3>Custom Online Stores</h3>
-                    <p>Responsive, interactive shopping experiences with custom product configurators, smooth browsing, and frictionless ordering.</p>
-                </div>
+              <div class="form-row">
+                <label for="projectType" class="form-label">Project Type</label>
+                <select id="projectType" class="form-control" required>
+                  <option value="Web & App Development">Web &amp; App Development</option>
+                  <option value="Cybersecurity Solutions">Cybersecurity Solutions</option>
+                  <option value="Business & Personal Portfolio">Business &amp; Personal Portfolio</option>
+                  <option value="Brand & E-Commerce Storefront">Brand &amp; E-Commerce Storefront</option>
+                </select>
+              </div>
 
-                <div class="glass-card service-card">
-                    <div class="service-icon">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
-                        </svg>
-                    </div>
-                    <h3>Modern Landing Pages</h3>
-                    <p>Fast-loading, mobile-first pages tailored to showcase services, campaigns, and product launches.</p>
-                </div>
-            </div>
-        </section>
+              <div class="form-row">
+                <label for="projectMessage" class="form-label">Project Details</label>
+                <textarea id="projectMessage" class="form-control" placeholder="Share a brief overview of your project, goals, or timeline..."></textarea>
+              </div>
 
-        <!-- ==================== 4. FEATURED PROJECTS SECTION ==================== -->
-        <section id="projects" class="reveal">
-            <div class="section-header">
-                <span class="section-eyebrow">// Selected Work</span>
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Live websites designed and launched for real businesses and independent brands.</p>
-            </div>
+              <div id="formError" class="form-error" role="alert"></div>
 
-            <div class="projects-grid">
-                <!-- Client Project 1: DPC -->
-                <article class="glass-card project-card">
-                    <div>
-                        <span class="project-label">Client Work • Corporate Portfolio</span>
-                        <h3>Digital Procurement Consultant (DPC)</h3>
-                        <p>Corporate portfolio website for a B2B consultancy that trains businesses to navigate, bid, and win Indian government tenders across GeM and e-Procurement portals, complete with a workshop gallery and direct lead capture.</p>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://verma0x.github.io/digitalprocurementconsultant/" target="_blank" rel="noopener noreferrer" class="btn-view-site">
-                            View Site ↗
-                        </a>
-                    </div>
-                </article>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Send Inquiry via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                <!-- Client Project 2: Melting Moments -->
-                <article class="glass-card project-card">
-                    <div>
-                        <span class="project-label">Client Work • Online Store</span>
-                        <h3>Melting Moments</h3>
-                        <p>Interactive storefront for a bespoke design candle studio featuring sculptural candle catalogues, real-time wax shade and finish customisation, and a streamlined direct ordering flow.</p>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://verma0x.github.io/melting-moments/" target="_blank" rel="noopener noreferrer" class="btn-view-site">
-                            View Site ↗
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Harshil &middot; <span class="mono">verma0x</span>. All rights reserved.</span>
+    </div>
+  </footer>
 
-        <!-- ==================== 5. CONTACT SECTION ==================== -->
-        <section id="contact" class="reveal">
-            <div class="section-header">
-                <span class="section-eyebrow">// Get In Touch</span>
-                <h2 class="section-title">Let's Build Your Website</h2>
-                <p class="section-subtitle">Have a business website, online store, or landing page in mind? Reach out directly on WhatsApp.</p>
-            </div>
+  <!-- Floating Circular WhatsApp SVG Button -->
+  <a
+    href="#"
+    class="floating-wa"
+    data-whatsapp-direct
+    aria-label="Message Harshil on WhatsApp"
+    title="Message on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42z"/>
+    </svg>
+  </a>
 
-            <div class="contact-grid">
-                <!-- Left Card: Direct Contact Info -->
-                <div class="glass-card">
-                    <h3 style="color: var(--text-heading); font-size: 1.3rem; margin-bottom: 8px;">Direct Contact</h3>
-                    <p style="color: var(--text-muted); font-size: 0.92rem;">Quick response on WhatsApp for project discussions, timelines, and custom quotes.</p>
+  <!-- Copy Confirmation Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-                    <div class="contact-info-list">
-                        <div class="contact-item">
-                            <span style="color: var(--whatsapp); font-size: 1.2rem;">💬</span>
-                            <div>
-                                <span class="contact-item-label">WhatsApp</span>
-                                <a href="#" id="contactPhoneText" class="contact-item-value" data-whatsapp-direct></a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <span style="color: var(--accent-cyan); font-size: 1.2rem;">✉️</span>
-                            <div>
-                                <span class="contact-item-label">Email</span>
-                                <a href="#" id="contactEmailText" class="contact-item-value"></a>
-                            </div>
-                        </div>
-                    </div>
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Centralized Configuration — Update contact details ONLY here
+    const PORTFOLIO_CONFIG = {
+      whatsappNumber: "919296904757",
+      displayPhone: "+91 92969 04757",
+      email: "contact.verma0x@gmail.com"
+    };
 
-                    <a href="#" class="btn btn-whatsapp-solid" data-whatsapp-direct>
-                        Chat on WhatsApp &rarr;
-                    </a>
-                </div>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Bind Centralized Config to DOM
+      const defaultMsg = encodeURIComponent(
+        "Hi Harshil, I visited your portfolio (verma0x) and would like to discuss a project."
+      );
+      const waBaseUrl = `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${defaultMsg}`;
 
-                <!-- Right Card: Quick Project Inquiry Form -->
-                <div class="glass-card">
-                    <h3 style="color: var(--text-heading); font-size: 1.3rem; margin-bottom: 18px;">Start a Project</h3>
-                    <form id="inquiryForm" novalidate>
-                        <div class="form-group">
-                            <label for="clientName">Your Name *</label>
-                            <input type="text" id="clientName" class="form-input" placeholder="e.g., Rohan Deshmukh" required>
-                        </div>
+      const phoneEl = document.getElementById("contactPhoneLink");
+      const emailEl = document.getElementById("contactEmailLink");
 
-                        <div class="form-group">
-                            <label for="projectType">Project Type *</label>
-                            <select id="projectType" class="form-input" required>
-                                <option value="Business Website">Business Website</option>
-                                <option value="Online Store">Online Store</option>
-                                <option value="Landing Page">Landing Page</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="projectReq">Project Details</label>
-                            <textarea id="projectReq" class="form-input" placeholder="Tell me about your business, goals, or timeline..."></textarea>
-                        </div>
-
-                        <div id="formError" class="form-error"></div>
-
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">
-                            Send Inquiry on WhatsApp &rarr;
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ==================== 6. FOOTER ==================== -->
-    <footer>
-        &copy; 2026(<span class="mono">verma0x</span>)
-    </footer>
-
-    <!-- Floating Circular WhatsApp Button -->
-    <a href="#" class="floating-wa" data-whatsapp-direct aria-label="Chat with Harshil on WhatsApp">
-        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42z"/>
-        </svg>
-    </a>
-
-    <!-- ==================== SCRIPT ==================== -->
-    <script>
-        // =========================================================
-        // CENTRALIZED CONFIGURATION — Edit your contact details ONLY here!
-        // =========================================================
-        const PORTFOLIO_CONFIG = {
-            whatsappNumber: "911234567890",
-            displayPhone: "+91 1234 567890",
-            email: "contact@verma0x.in"
-        };
-
-        // 1. Bind Config to Contact Displays & Direct WhatsApp Links
-        const defaultGreeting = encodeURIComponent(
-            "Hi Harshil (verma0x), I visited your portfolio and would like to discuss a website project."
-        );
-        const directWaUrl = `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${defaultGreeting}`;
-
-        document.getElementById("contactPhoneText").textContent = PORTFOLIO_CONFIG.displayPhone;
-        const emailEl = document.getElementById("contactEmailText");
+      if (phoneEl) phoneEl.textContent = PORTFOLIO_CONFIG.displayPhone;
+      if (emailEl) {
         emailEl.textContent = PORTFOLIO_CONFIG.email;
         emailEl.href = `mailto:${PORTFOLIO_CONFIG.email}`;
+      }
 
-        document.querySelectorAll("[data-whatsapp-direct]").forEach((el) => {
-            el.href = directWaUrl;
-            el.target = "_blank";
-            el.rel = "noopener noreferrer";
-        });
+      document.querySelectorAll("[data-whatsapp-direct]").forEach((el) => {
+        el.href = waBaseUrl;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      });
 
-        // 2. Inquiry Form -> Formatted WhatsApp Redirect
-        const inquiryForm = document.getElementById("inquiryForm");
-        const formError = document.getElementById("formError");
+      // 2. Click-to-Copy Utility (Iframe-safe via execCommand)
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
 
-        inquiryForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const name = document.getElementById("clientName").value.trim();
-            const type = document.getElementById("projectType").value;
-            const req = document.getElementById("projectReq").value.trim();
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
 
-            if (!name) {
-                formError.textContent = "Please enter your name before sending the inquiry.";
-                formError.classList.add("show");
-                return;
-            }
-            formError.classList.remove("show");
-
-            const lines = [
-                "Hi Harshil (verma0x),",
-                "",
-                "*New Project Inquiry*",
-                `*Name:* ${name}`,
-                `*Project Type:* ${type}`
-            ];
-            if (req) lines.push(`*Requirement:* ${req}`);
-
-            const url = `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-            window.open(url, "_blank", "noopener,noreferrer");
-        });
-
-        // 3. Mobile Hamburger Menu
-        const hamburgerBtn = document.getElementById("hamburgerBtn");
-        const mobileMenu = document.getElementById("mobileMenu");
-        hamburgerBtn.addEventListener("click", () => {
-            const isOpen = mobileMenu.classList.toggle("open");
-            hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
-        });
-        document.querySelectorAll(".mobile-link").forEach((link) => {
-            link.addEventListener("click", () => {
-                mobileMenu.classList.remove("open");
-                hamburgerBtn.setAttribute("aria-expanded", "false");
-            });
-        });
-
-        // 4. Theme Toggle (Default: Dark)
-        const themeToggleBtn = document.getElementById("themeToggleBtn");
-        const themeIcon = document.getElementById("themeIcon");
-        const themeLabel = document.getElementById("themeLabel");
-        let activeTheme = "dark";
-
-        themeToggleBtn.addEventListener("click", () => {
-            activeTheme = activeTheme === "dark" ? "light" : "dark";
-            document.body.setAttribute("data-theme", activeTheme);
-            themeIcon.textContent = activeTheme === "dark" ? "☀️" : "🌙";
-            themeLabel.textContent = activeTheme === "dark" ? "Light Mode" : "Dark Mode";
-        });
-
-        // 5. Typewriter Effect
-        const phrases = [
-            "Freelance Web Developer",
-            "Custom Business Websites",
-            "Interactive Online Stores",
-            "Modern Web Interfaces"
-        ];
-        const typewriterEl = document.getElementById("typewriterText");
-        let phraseIdx = 0;
-        let charIdx = 0;
-        let isDeleting = false;
-
-        function tickTypewriter() {
-            const current = phrases[phraseIdx];
-            if (!isDeleting) {
-                charIdx++;
-                typewriterEl.textContent = current.slice(0, charIdx);
-                if (charIdx === current.length) {
-                    isDeleting = true;
-                    setTimeout(tickTypewriter, 1600);
-                    return;
-                }
-            } else {
-                charIdx--;
-                typewriterEl.textContent = current.slice(0, charIdx);
-                if (charIdx === 0) {
-                    isDeleting = false;
-                    phraseIdx = (phraseIdx + 1) % phrases.length;
-                }
-            }
-            setTimeout(tickTypewriter, isDeleting ? 42 : 72);
+      function copyText(value, label) {
+        const temp = document.createElement("textarea");
+        temp.value = value;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(`${label} copied`);
+        } catch (err) {
+          showToast(`Unable to copy ${label}`);
         }
+        document.body.removeChild(temp);
+      }
 
-        // 6. Scroll Reveal (IntersectionObserver)
-        const revealObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.14 }
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-copy-target");
+          if (target === "phone") copyText(PORTFOLIO_CONFIG.displayPhone, "Phone number");
+          if (target === "email") copyText(PORTFOLIO_CONFIG.email, "Email");
+        });
+      });
+
+      // 3. Theme Toggle (Default: Dark)
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (iconSun) iconSun.style.display = theme === "dark" ? "block" : "none";
+        if (iconMoon) iconMoon.style.display = theme === "light" ? "block" : "none";
+      }
+
+      applyTheme("dark");
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+        });
+      }
+
+      // 4. Mobile Menu Toggle
+      const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const iconMenu = document.getElementById("iconMenu");
+      const iconClose = document.getElementById("iconClose");
+
+      function setMobileNav(open) {
+        if (!mobileNav) return;
+        mobileNav.classList.toggle("open", open);
+        if (iconMenu) iconMenu.style.display = open ? "none" : "block";
+        if (iconClose) iconClose.style.display = open ? "block" : "none";
+        if (mobileMenuToggle) mobileMenuToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener("click", () => {
+          setMobileNav(!mobileNav.classList.contains("open"));
+        });
+      }
+
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => setMobileNav(false));
+      });
+
+      // 5. Typewriter Effect (Exact 3 Phrases)
+      const phrases = [
+        "Web and Application Development",
+        "Cybersecurity Enthusiast",
+        "Secure Web Solutions"
+      ];
+      const typewriterEl = document.getElementById("typewriter");
+      let phraseIndex = 0;
+      let charIndex = phrases[0].length;
+      let deleting = true;
+
+      function runTypewriter() {
+        if (!typewriterEl) return;
+        const currentPhrase = phrases[phraseIndex];
+
+        if (!deleting) {
+          charIndex += 1;
+          typewriterEl.textContent = currentPhrase.slice(0, charIndex);
+          if (charIndex === currentPhrase.length) {
+            deleting = true;
+            setTimeout(runTypewriter, 1800);
+            return;
+          }
+        } else {
+          charIndex -= 1;
+          typewriterEl.textContent = currentPhrase.slice(0, charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+          }
+        }
+        setTimeout(runTypewriter, deleting ? 36 : 64);
+      }
+
+      setTimeout(runTypewriter, 1800);
+
+      // 6. Subtle Cursor Spotlight
+      const spotlight = document.getElementById("cursorSpotlight");
+      if (spotlight) {
+        window.addEventListener(
+          "mousemove",
+          (e) => {
+            spotlight.style.setProperty("--mx", `${e.clientX}px`);
+            spotlight.style.setProperty("--my", `${e.clientY}px`);
+          },
+          { passive: true }
         );
-        document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+      }
 
-        // 7. Cursor Spotlight + Interactive Network Constellation Canvas
-        const spotlight = document.getElementById("cursor-spotlight");
-        const canvas = document.getElementById("network-canvas");
-        const ctx = canvas.getContext("2d");
-        const mouse = { x: null, y: null, radius: 150 };
-        let nodes = [];
+      // 7. Inquiry Form -> WhatsApp Redirect
+      const inquiryForm = document.getElementById("inquiryForm");
+      const formError = document.getElementById("formError");
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            initNodes();
-        }
+      if (inquiryForm) {
+        inquiryForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("clientName").value.trim();
+          const contact = document.getElementById("clientContact").value.trim();
+          const type = document.getElementById("projectType").value;
+          const message = document.getElementById("projectMessage").value.trim();
 
-        function initNodes() {
-            const count = Math.min(68, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
-            nodes = Array.from({ length: count }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.45,
-                vy: (Math.random() - 0.5) * 0.45,
-                r: Math.random() * 1.8 + 1.1
-            }));
-        }
+          if (!name) {
+            formError.textContent = "Please enter your name before sending your inquiry.";
+            formError.classList.add("show");
+            return;
+          }
+          formError.classList.remove("show");
 
-        window.addEventListener("mousemove", (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-            spotlight.style.setProperty("--mouse-x", `${e.clientX}px`);
-            spotlight.style.setProperty("--mouse-y", `${e.clientY}px`);
+          const lines = [
+            "Hi Harshil,",
+            "",
+            "*New Project Inquiry (verma0x)*",
+            `*Name:* ${name}`
+          ];
+          if (contact) lines.push(`*Contact:* ${contact}`);
+          lines.push(`*Project Type:* ${type}`);
+          if (message) lines.push(`*Project Details:* ${message}`);
+
+          const url = `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+          window.open(url, "_blank", "noopener,noreferrer");
         });
-
-        window.addEventListener("mouseleave", () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        window.addEventListener("resize", resizeCanvas);
-
-        function animateNetwork() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const isDark = activeTheme === "dark";
-            const nodeColor = isDark ? "rgba(168, 85, 247, 0.55)" : "rgba(124, 58, 237, 0.42)";
-            const lineBase = isDark ? "168, 85, 247" : "124, 58, 237";
-            const mouseLineBase = isDark ? "56, 189, 248" : "2, 132, 199";
-            const maxDist = 135;
-
-            for (let i = 0; i < nodes.length; i++) {
-                const n = nodes[i];
-                n.x += n.vx;
-                n.y += n.vy;
-
-                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-
-                // Draw node
-                ctx.beginPath();
-                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                ctx.fillStyle = nodeColor;
-                ctx.fill();
-
-                // Connect nearby nodes
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const m = nodes[j];
-                    const dx = n.x - m.x;
-                    const dy = n.y - m.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < maxDist) {
-                        const alpha = (1 - dist / maxDist) * (isDark ? 0.22 : 0.16);
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${lineBase}, ${alpha})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(n.x, n.y);
-                        ctx.lineTo(m.x, m.y);
-                        ctx.stroke();
-                    }
-                }
-
-                // Connect to cursor
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = n.x - mouse.x;
-                    const dy = n.y - mouse.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < mouse.radius) {
-                        const alpha = (1 - dist / mouse.radius) * (isDark ? 0.38 : 0.28);
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(${mouseLineBase}, ${alpha})`;
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(n.x, n.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            requestAnimationFrame(animateNetwork);
-        }
-
-        window.onload = function () {
-            resizeCanvas();
-            animateNetwork();
-            tickTypewriter();
-        };
-    </script>
+      }
+    });
+  </script>
 </body>
 </html>
